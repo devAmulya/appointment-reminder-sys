@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Appointment Reminder System</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --success: #10B981;
+            --success-hover: #059669;
+            --bg: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px 0;
+            color: var(--primary);
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .card-header h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.25rem;
+        }
+
+        .focus-badge {
+            display: inline-block;
+            background: #E0E7FF;
+            color: #3730A3;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .focus-badge.secondary {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button.notify-btn {
+            background-color: var(--success);
+        }
+
+        button.notify-btn:hover {
+            background-color: var(--success-hover);
+        }
+
+        #book-status {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--success);
+            min-height: 20px;
+        }
+
+        .alert-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #1E3A8A;
+            line-height: 1.5;
+        }
+
+        .engine-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Online Appointment Reminder System</h1>
+        <p>Service Scheduling & Automated Notifications</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3>Schedule Appointment</h3>
+                <span class="focus-badge secondary">Secondary Focus: Client-Server Schema Interaction</span>
+            </div>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="name">Client Name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g., John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Contact Email</label>
+                    <input type="email" id="email" name="email" placeholder="e.g., john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Appointment Date & Time</label>
+                    <input type="datetime-local" id="time" name="time" required>
+                </div>
+                <button type="submit">Push to Database</button>
+            </form>
+            <div id="book-status"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Notification Engine</h3>
+                <span class="focus-badge">Primary Focus: Time-Based Logic</span>
+            </div>
+            
+            <p class="engine-desc">
+                This engine scans the MySQL database for appointments occurring within the next 24 hours that have not yet been notified, triggers the alert, and updates the schema state.
+            </p>
+
+            <button class="notify-btn" onclick="runNotificationEngine()">Execute 24-Hour Scan</button>
+            
+            <div class="alert-box" id="notification-area">
+                <strong>System Status:</strong> Idle.<br>
+                Waiting for manual execution...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Client-Server Interaction: Submitting Form
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const statusDiv = document.getElementById('book-status');
+            statusDiv.innerText = "Processing...";
+            statusDiv.style.color = "#4F46E5";
+            
+            const formData = new FormData(this);
+
+            fetch('book.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                statusDiv.innerText = "✓ " + data;
+                statusDiv.style.color = "var(--success)";
+                this.reset();
+                setTimeout(() => statusDiv.innerText = "", 3000); // Clear message after 3s
+            });
+        });
+
+        // Client-Server Interaction: Fetching Notifications based on Time Logic
+        function runNotificationEngine() {
+            const output = document.getElementById('notification-area');
+            output.innerHTML = "<strong>Executing query...</strong>";
+
+            fetch('notify.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    output.innerHTML = "<strong>✓ Alerts Triggered Successfully:</strong><br><br>" + data.messages.join("<br><br>");
+                } else {
+                    output.innerHTML = "<strong>Scan Complete:</strong><br>" + data.message;
+                }
+            })
+            .catch(error => {
+                output.innerHTML = "<strong>Error:</strong> Failed to connect to notification engine.";
+            });
+        }
+    </script>
+
+</body>
+</html>
