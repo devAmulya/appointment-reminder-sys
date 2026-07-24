@@ -265,7 +265,8 @@
                 }
             })
             .catch(error => {
-                output.innerHTML = "<strong>Error:</strong> Failed to connect to notification engine.";
+                console.error("Notification engine error:", error);
+                output.innerHTML = "<strong>Error:</strong> Failed to connect to notification engine. Please try again.";
             });
         }
     </script>
