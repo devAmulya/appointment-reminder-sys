@@ -10,8 +10,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("sss", $name, $email, $time);
     
     if ($stmt->execute()) {
+        http_response_code(200);
         echo "Appointment booked successfully!";
     } else {
+        http_response_code(500);
         echo "Error booking appointment.";
     }
     $stmt->close();

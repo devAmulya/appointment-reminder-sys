@@ -232,12 +232,21 @@
                 method: 'POST',
                 body: formData
             })
-            .then(response => response.text())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to book appointment');
+                }
+                return response.text();
+            })
             .then(data => {
                 statusDiv.innerText = "✓ " + data;
                 statusDiv.style.color = "var(--success)";
                 this.reset();
-                setTimeout(() => statusDiv.innerText = "", 3000); // Clear message after 3s
+                setTimeout(() => statusDiv.innerText = "", 3000);
+            })
+            .catch(error => {
+                statusDiv.innerText = "✕ Failed to book appointment. Please try again.";
+                statusDiv.style.color = "#DC2626";
             });
         });
 
